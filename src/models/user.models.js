@@ -1,5 +1,7 @@
 import moongoose, { Schema } from "mongoose";
 
+import bcrypt from "bcrypt"
+
 const userSchema = new moongoose.Schema(
   {
     username: {
@@ -52,5 +54,19 @@ const userSchema = new moongoose.Schema(
     timestamps: true,    // this automatically give the createAT and updateAt
   }
 );
+
+
+userSchema.pre("save", async function (next){
+
+  if(!this.modified("password")) return next()
+
+  this.password = bcrypt.hash(this.password, 10)
+  next()
+})
+
+
+userSchema.methods.ispasswordCorrect = async function (password){
+  return await bcrypt.compare (password , this.password)
+}
 
 export const User = moongoose.model("User", userSchema);

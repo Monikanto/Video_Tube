@@ -17,6 +17,35 @@ const videoSchema = new moongoose.Schema({
     },
 
     descripttion:{
+        type : String ,
+        required : true ,
+    },
+
+    views : {
+        type : Number ,
+        default : 0     
+
         
+    },
+    duration : {
+        type : Number ,
+        default : 0     
+
+        
+    },
+
+    isPublished  :{
+        type :Boolean ,
+        default : false
+    },
+
+    owner :{
+        type : Schema.Types.ObjectId,
+        ref : "User",
     }
+
+},{
+    timestamps : true
 })
+
+export const Video = moongoose.model("Video" , videoSchema)
